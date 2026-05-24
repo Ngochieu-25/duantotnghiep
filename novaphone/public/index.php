@@ -1,0 +1,12 @@
+<?php
+session_start();
+
+spl_autoload_register(function ($class) {
+    $paths = ['../app/controllers/', '../app/models/', '../core/'];
+    foreach ($paths as $path) {
+        $file = $path . $class . '.php';
+        if (file_exists($file)) require_once $file;
+    }
+});
+
+require_once '../routes/web.php';
